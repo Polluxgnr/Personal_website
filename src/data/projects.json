@@ -10,29 +10,6 @@
       "en": "A Neo4j graph of PEA-eligible stocks, their sectors, countries, commodities, currencies and the ETFs that hold them. It shows what a portfolio is really exposed to, simulates how a shock spreads, and explains it through a local LangGraph agent that labels every number as a fact, an estimate, a prediction or a hypothesis.",
       "fr": "Un graphe Neo4j des actions éligibles au PEA, de leurs secteurs, pays, matières premières, devises et des ETF qui les détiennent. Il montre l'exposition réelle d'un portefeuille, simule la propagation d'un choc et l'explique avec un agent LangGraph local qui étiquette chaque chiffre : fait, estimation, prédiction ou hypothèse."
     },
-    "highlights": [
-      {
-        "en": "Look-through of ETFs down to companies, aggregated by sector, country and factor.",
-        "fr": "Transparence des ETF jusqu'aux entreprises, agrégée par secteur, pays et facteur."
-      },
-      {
-        "en": "Graph Data Science on the residual correlation network: Louvain communities, PageRank, FastRP embeddings.",
-        "fr": "Graph Data Science sur le réseau de corrélations résiduelles : communautés de Louvain, PageRank, embeddings FastRP."
-      },
-      {
-        "en": "The agent refuses investment advice by rule and a verifier strips unsupported claims.",
-        "fr": "L'agent refuse tout conseil d'investissement et un vérificateur retire les affirmations non sourcées."
-      }
-    ],
-    "stack": ["Neo4j", "Graph Data Science", "LangGraph", "FastAPI", "Docker", "Python"],
-    "skills": ["Graphs", "NLP & LLMs", "Finance", "Data engineering"],
-    "category": "ai",
-    "featured": true,
-    "order": 1,
-    "pushedAt": "2026-11-02",
-    "readmeSha": "43edd1356dc7c5d608073b7a8916aba12945e11a",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "More and more French students open a PEA and stack a World ETF, an S&P 500 ETF and a few stocks, thinking they are diversified. Two “World” ETFs can hold the same 1,500 companies. I wanted a tool that shows what a portfolio is really exposed to. Built for the GraphDB course with Eliott Beghin and Saty Viard Laroque.",
       "fr": "De plus en plus d’étudiants ouvrent un PEA et empilent un ETF Monde, un ETF S&P 500 et quelques actions en se croyant diversifiés. Deux ETF « Monde » peuvent contenir les mêmes 1 500 entreprises. Je voulais un outil qui montre l’exposition réelle d’un portefeuille. Projet du cours GraphDB, avec Eliott Beghin et Saty Viard Laroque."
@@ -98,19 +75,110 @@
           "fr": "Endpoints de radiographie, de choc, de chemins et de clusters ; chaque chiffre porte son niveau de vérité (fait, estimation, prédiction, hypothèse)."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Look-through of ETFs down to companies, aggregated by sector, country and factor.",
+        "fr": "Transparence des ETF jusqu'aux entreprises, agrégée par secteur, pays et facteur."
+      },
+      {
+        "en": "Graph Data Science on the residual correlation network: Louvain communities, PageRank, FastRP embeddings.",
+        "fr": "Graph Data Science sur le réseau de corrélations résiduelles : communautés de Louvain, PageRank, embeddings FastRP."
+      },
+      {
+        "en": "The agent refuses investment advice by rule and a verifier strips unsupported claims.",
+        "fr": "L'agent refuse tout conseil d'investissement et un vérificateur retire les affirmations non sourcées."
+      }
+    ],
+    "stack": [
+      "Neo4j",
+      "Graph Data Science",
+      "LangGraph",
+      "FastAPI",
+      "Docker",
+      "Python"
+    ],
+    "skills": [
+      "Graphs",
+      "NLP & LLMs",
+      "Finance",
+      "Data engineering"
+    ],
+    "category": "ai",
+    "featured": true,
+    "order": 1,
+    "pushedAt": "2026-11-02",
+    "readmeSha": "43edd1356dc7c5d608073b7a8916aba12945e11a",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "cinegraph",
     "title": "CineGraph",
     "question": {
-      "en": "Can an app learn my taste in films, music and food from a few swipes, and explain every pick?",
-      "fr": "Une appli peut-elle apprendre mes goûts en films, musique et cuisine en quelques swipes, et justifier chaque choix ?"
+      "en": "Can an app learn my taste in films, music, recipes and more from a few swipes, and explain every pick?",
+      "fr": "Une appli peut-elle apprendre mes goûts en films, musique, recettes et plus encore en quelques swipes, et justifier chaque choix ?"
     },
     "summary": {
-      "en": "A personal taste engine that runs entirely in the browser. A weekly GitHub Actions job builds a knowledge graph, text embeddings and a collaborative-filtering model from TMDB, Wikidata and MovieLens; the app then ranks, learns online from each answer and keeps its memory on the device.",
-      "fr": "Un moteur de goûts personnel qui tourne entièrement dans le navigateur. Un job GitHub Actions hebdomadaire construit un graphe de connaissances, des embeddings et un modèle de filtrage collaboratif à partir de TMDB, Wikidata et MovieLens ; l'appli classe, apprend en ligne à chaque réponse et garde sa mémoire sur l'appareil."
+      "en": "A personal taste engine for films, series, music, recipes, travel, cars and style that runs entirely in the browser on GitHub Pages. A weekly GitHub Actions job builds a knowledge graph, fastembed bge-small embeddings and an implicit ALS model from TMDB, Wikidata and MovieLens 32M; the Next.js PWA then ranks, learns online from each swipe and keeps its memory in IndexedDB.",
+      "fr": "Un moteur de goûts personnel pour les films, séries, musique, recettes, voyages, voitures et style, qui tourne entièrement dans le navigateur sur GitHub Pages. Un job GitHub Actions hebdomadaire construit un graphe de connaissances, des embeddings fastembed bge-small et un modèle ALS implicite à partir de TMDB, Wikidata et MovieLens 32M ; la PWA Next.js classe ensuite, apprend en ligne à chaque swipe et garde sa mémoire dans IndexedDB."
     },
+    "why": {
+      "en": "The goal is a recommender that explains every recommendation and runs without a server, so personal data stays on the user's device. Heavy work such as crawling, embeddings and matrix factorisation runs weekly in CI, while personalisation and learning happen in the browser in milliseconds. The app covers films, series, music, recipes, travel, cars, style and sports in one PWA.",
+      "fr": "L'objectif est un recommandeur qui explique chaque recommandation et fonctionne sans serveur, pour que les données personnelles restent sur l'appareil de l'utilisateur. Le travail lourd (collecte, embeddings, factorisation matricielle) tourne chaque semaine dans l'intégration continue, tandis que la personnalisation et l'apprentissage s'exécutent dans le navigateur en millisecondes. L'appli couvre les films, séries, musique, recettes, voyages, voitures, style et sport dans une seule PWA."
+    },
+    "architecture": [
+      {
+        "title": {
+          "en": "Weekly build in CI",
+          "fr": "Construction hebdomadaire dans l'intégration continue"
+        },
+        "detail": {
+          "en": "A weekly GitHub Actions job crawls TMDB, Wikidata and MovieLens 32M, plus domain collectors for YouTube, TheMealDB, Deezer and style brands, into Postgres with pgvector, then builds the knowledge graph, fastembed bge-small embeddings and the implicit ALS model.",
+          "fr": "Un job GitHub Actions hebdomadaire explore TMDB, Wikidata et MovieLens 32M, plus des collecteurs de domaines pour YouTube, TheMealDB, Deezer et les marques de style, dans Postgres avec pgvector, puis construit le graphe de connaissances, les embeddings fastembed bge-small et le modèle ALS implicite."
+        }
+      },
+      {
+        "title": {
+          "en": "Static export",
+          "fr": "Export statique"
+        },
+        "detail": {
+          "en": "JSON and int8 matrices are published as a data-latest release asset and served by GitHub Pages: no backend at all.",
+          "fr": "JSON et matrices int8 sont publiés comme ressource de la release data-latest et servis par GitHub Pages : aucun backend."
+        }
+      },
+      {
+        "title": {
+          "en": "Ranking in the browser",
+          "fr": "Classement dans le navigateur"
+        },
+        "detail": {
+          "en": "The Next.js PWA ranks with features, knowledge-graph paths and a collaborative-filtering fold-in, all computed on the device in milliseconds.",
+          "fr": "La PWA Next.js classe avec des variables, des chemins dans le graphe de connaissances et un repliement du filtrage collaboratif, le tout calculé sur l'appareil en millisecondes."
+        }
+      },
+      {
+        "title": {
+          "en": "Learning from each answer",
+          "fr": "Apprendre de chaque réponse"
+        },
+        "detail": {
+          "en": "Bayesian active learning picks the next card; a logistic ranker and a Thompson bandit adapt online, and memory lives in IndexedDB with optional private Gist sync.",
+          "fr": "L'apprentissage actif bayésien choisit la carte suivante ; un ranker logistique et un bandit de Thompson s'adaptent en ligne, et la mémoire vit dans IndexedDB avec une synchronisation optionnelle vers un Gist privé."
+        }
+      },
+      {
+        "title": {
+          "en": "Measured quality",
+          "fr": "Qualité mesurée"
+        },
+        "detail": {
+          "en": "Every week the pipeline hides 20% of what 2,000 MovieLens users loved and checks whether each method finds it again (HR@10, NDCG@10, Recall@20), which sets the ranker's starting weights.",
+          "fr": "Chaque semaine, le pipeline cache 20 % de ce que 2 000 utilisateurs de MovieLens ont aimé et vérifie si chaque méthode le retrouve (HR@10, NDCG@10, Recall@20), ce qui fixe les poids de départ du ranker."
+        }
+      }
+    ],
     "highlights": [
       {
         "en": "Hybrid ranking: knowledge-graph paths, embeddings and implicit ALS, folded in on the device.",
@@ -127,78 +195,28 @@
     ],
     "stack": [
       "Python",
-      "PostgreSQL",
+      "Postgres",
       "pgvector",
+      "fastembed bge-small",
       "implicit ALS",
       "Next.js",
       "IndexedDB",
       "GitHub Actions"
     ],
-    "skills": ["Machine learning", "Graphs", "Data engineering", "Web & apps"],
+    "skills": [
+      "Machine learning",
+      "Graphs",
+      "Data engineering",
+      "Web & apps"
+    ],
     "category": "ai",
     "featured": true,
     "order": 2,
     "homepage": "https://polluxgnr.github.io/cinegraph/",
-    "pushedAt": "2026-11-10",
-    "readmeSha": "f1e10930771682bab230500dec949f30cc6b922c",
-    "source": "manual",
-    "locked": false,
-    "why": {
-      "en": "I wanted a taste engine that explains every recommendation and runs without a server, so that my memory stays on my own device. Films, series, music, recipes, travel, cars and style, all learned from a few swipes.",
-      "fr": "Je voulais un moteur de goûts qui explique chaque recommandation et fonctionne sans serveur, pour que ma mémoire reste sur mon appareil. Films, séries, musique, recettes, voyages, voitures et style, appris en quelques swipes."
-    },
-    "architecture": [
-      {
-        "title": {
-          "en": "Weekly data build",
-          "fr": "Collecte hebdomadaire"
-        },
-        "detail": {
-          "en": "A GitHub Actions job pulls TMDB, Wikidata and MovieLens into Postgres with pgvector.",
-          "fr": "Un job GitHub Actions récupère TMDB, Wikidata et MovieLens dans Postgres avec pgvector."
-        }
-      },
-      {
-        "title": {
-          "en": "Three kinds of signal",
-          "fr": "Trois types de signal"
-        },
-        "detail": {
-          "en": "A knowledge graph, text embeddings (fastembed bge-small) and a collaborative-filtering model (implicit ALS).",
-          "fr": "Un graphe de connaissances, des embeddings de texte (fastembed bge-small) et un modèle de filtrage collaboratif (ALS implicite)."
-        }
-      },
-      {
-        "title": {
-          "en": "Static export",
-          "fr": "Export statique"
-        },
-        "detail": {
-          "en": "JSON and int8 matrices are published as a release asset and served by GitHub Pages: no backend at all.",
-          "fr": "JSON et matrices int8 publiés comme ressource de release et servis par GitHub Pages : aucun backend."
-        }
-      },
-      {
-        "title": {
-          "en": "Ranking in the browser",
-          "fr": "Classement dans le navigateur"
-        },
-        "detail": {
-          "en": "The PWA ranks with features, graph paths and a collaborative-filtering fold-in, all computed on the device.",
-          "fr": "La PWA classe avec des variables, des chemins dans le graphe et un repliement du filtrage collaboratif, le tout calculé sur l’appareil."
-        }
-      },
-      {
-        "title": {
-          "en": "Learning from each answer",
-          "fr": "Apprendre de chaque réponse"
-        },
-        "detail": {
-          "en": "Bayesian active learning picks the next card; a logistic ranker and a Thompson bandit adapt. Memory lives in IndexedDB.",
-          "fr": "L’apprentissage actif bayésien choisit la carte suivante ; un ranker logistique et un bandit de Thompson s’adaptent. La mémoire vit dans IndexedDB."
-        }
-      }
-    ]
+    "pushedAt": "2026-12-01",
+    "readmeSha": "143f967d362c5a2be42424ae300a8180b990ad7b",
+    "source": "ai",
+    "locked": false
   },
   {
     "repo": "Peatrading",
@@ -211,38 +229,6 @@
       "en": "A decision-support system for my French PEA. Every trading day it scans about 170 Euronext stocks, scores them, runs each candidate through risk checks and sends the few that survive with a position size and limit prices. It never places orders.",
       "fr": "Un outil d'aide à la décision pour mon PEA. Chaque jour de bourse, il analyse environ 170 actions d'Euronext, les note, soumet chaque candidate à des contrôles de risque et m'envoie les rares survivantes avec une taille de position et des prix limites. Il ne passe jamais d'ordre."
     },
-    "highlights": [
-      {
-        "en": "Signals from mean reversion, sector pairs trading, a 3-state HMM market regime and FinBERT sentiment.",
-        "fr": "Signaux : retour à la moyenne, pairs trading sectoriel, régime de marché par HMM à 3 états, sentiment FinBERT."
-      },
-      {
-        "en": "XGBoost with SHAP estimates each trade's odds; a UCB bandit re-weights strategies by regime.",
-        "fr": "XGBoost avec SHAP estime les chances de chaque trade ; un bandit UCB repondère les stratégies selon le régime."
-      },
-      {
-        "en": "Streamlit dashboard over a FastAPI service, Discord alerts, and an MCP server to query the portfolio.",
-        "fr": "Dashboard Streamlit sur une API FastAPI, alertes Discord, et un serveur MCP pour interroger le portefeuille."
-      }
-    ],
-    "stack": [
-      "Python",
-      "DuckDB",
-      "XGBoost",
-      "hmmlearn",
-      "Transformers",
-      "FastAPI",
-      "Streamlit",
-      "Docker"
-    ],
-    "skills": ["Machine learning", "Time series & econometrics", "Finance", "Data engineering"],
-    "category": "finance",
-    "featured": true,
-    "order": 3,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "18a77c33f5d81bc203963d0d340dc52270b2d53f",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "I built it to learn how a real quant pipeline is put together, end to end (ingestion, storage, signals, risk, reporting), rather than to beat the market. It never places orders: I read the results and decide.",
       "fr": "Je l’ai construit pour apprendre comment s’assemble un vrai pipeline quant, de bout en bout (ingestion, stockage, signaux, risque, reporting), pas pour battre le marché. Il ne passe jamais d’ordre : je lis les résultats et je décide."
@@ -298,7 +284,44 @@
           "fr": "Un dashboard Streamlit sur une API FastAPI, des alertes Discord avec prix limites basés sur l’ATR, et un serveur MCP pour interroger le portefeuille."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Signals from mean reversion, sector pairs trading, a 3-state HMM market regime and FinBERT sentiment.",
+        "fr": "Signaux : retour à la moyenne, pairs trading sectoriel, régime de marché par HMM à 3 états, sentiment FinBERT."
+      },
+      {
+        "en": "XGBoost with SHAP estimates each trade's odds; a UCB bandit re-weights strategies by regime.",
+        "fr": "XGBoost avec SHAP estime les chances de chaque trade ; un bandit UCB repondère les stratégies selon le régime."
+      },
+      {
+        "en": "Streamlit dashboard over a FastAPI service, Discord alerts, and an MCP server to query the portfolio.",
+        "fr": "Dashboard Streamlit sur une API FastAPI, alertes Discord, et un serveur MCP pour interroger le portefeuille."
+      }
+    ],
+    "stack": [
+      "Python",
+      "DuckDB",
+      "XGBoost",
+      "hmmlearn",
+      "Transformers",
+      "FastAPI",
+      "Streamlit",
+      "Docker"
+    ],
+    "skills": [
+      "Machine learning",
+      "Time series & econometrics",
+      "Finance",
+      "Data engineering"
+    ],
+    "category": "finance",
+    "featured": true,
+    "order": 3,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "18a77c33f5d81bc203963d0d340dc52270b2d53f",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "uc3m-course-planner",
@@ -311,26 +334,6 @@
       "en": "Scrapes every bachelor open to exchange students at UC3M's School of Engineering (265 courses, 650 groups), scores each syllabus, then runs an exact branch-and-bound search for the best clash-free plans and ranked fallbacks for each course.",
       "fr": "Récupère toutes les licences ouvertes aux étudiants d'échange de l'école d'ingénieurs de l'UC3M (265 cours, 650 groupes), note chaque syllabus, puis lance une recherche exacte par séparation et évaluation des meilleurs plans sans conflit, avec des solutions de repli classées pour chaque cours."
     },
-    "highlights": [
-      {
-        "en": "Optimiser runs in a Web Worker and says when its search is exhaustive.",
-        "fr": "L'optimiseur tourne dans un Web Worker et indique quand sa recherche est exhaustive."
-      },
-      {
-        "en": "Three ways in: a seven-question wizard, an AI advisor with tool calls, or manual sliders.",
-        "fr": "Trois entrées : un assistant en sept questions, un conseiller IA avec appels d'outils, ou des curseurs manuels."
-      }
-    ],
-    "stack": ["JavaScript", "Python", "Web Workers", "GitHub Pages"],
-    "skills": ["Optimisation & simulation", "Data engineering", "Web & apps", "NLP & LLMs"],
-    "category": "tools",
-    "featured": true,
-    "order": 4,
-    "homepage": "https://polluxgnr.github.io/uc3m-course-planner/",
-    "pushedAt": "2026-10-29",
-    "readmeSha": "7413fcbd5320fe6d99f7483784238a35130def31",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "Choosing courses for an exchange semester means juggling 19 degree pages, a separate timetable site, hundreds of syllabi and a Learning Agreement that needs fallbacks. I’m going to UC3M in January, so I built the tool I needed.",
       "fr": "Choisir ses cours pour un semestre d’échange, c’est jongler entre 19 pages de diplômes, un site d’emplois du temps, des centaines de syllabus et un Learning Agreement qui exige des solutions de repli. Je pars à l’UC3M en janvier, j’ai donc construit l’outil dont j’avais besoin."
@@ -386,7 +389,37 @@
           "fr": "Un assistant en sept questions, un conseiller IA qui appelle des outils (votre propre clé), ou des curseurs manuels. Le tout est une page statique sur GitHub Pages."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Optimiser runs in a Web Worker and says when its search is exhaustive.",
+        "fr": "L'optimiseur tourne dans un Web Worker et indique quand sa recherche est exhaustive."
+      },
+      {
+        "en": "Three ways in: a seven-question wizard, an AI advisor with tool calls, or manual sliders.",
+        "fr": "Trois entrées : un assistant en sept questions, un conseiller IA avec appels d'outils, ou des curseurs manuels."
+      }
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "Web Workers",
+      "GitHub Pages"
+    ],
+    "skills": [
+      "Optimisation & simulation",
+      "Data engineering",
+      "Web & apps",
+      "NLP & LLMs"
+    ],
+    "category": "tools",
+    "featured": true,
+    "order": 4,
+    "homepage": "https://polluxgnr.github.io/uc3m-course-planner/",
+    "pushedAt": "2026-10-29",
+    "readmeSha": "7413fcbd5320fe6d99f7483784238a35130def31",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "nuclear-capital-risk",
@@ -399,25 +432,6 @@
       "en": "A cost-of-capital, LCOE and CO₂ model on the Global Energy Monitor tracker (1,825 units). 44% of operating capacity is already past 40 years; replacing it with gas would add about 558 Mt of CO₂ a year, and a 4-point rise in the cost of capital more than doubles the cost of a 10-year build.",
       "fr": "Un modèle de coût du capital, de LCOE et de CO₂ sur la base Global Energy Monitor (1 825 unités). 44 % de la capacité en service a déjà plus de 40 ans ; la remplacer par du gaz ajouterait environ 558 Mt de CO₂ par an, et 4 points de coût du capital en plus font plus que doubler le coût d'un chantier de 10 ans."
     },
-    "highlights": [
-      {
-        "en": "S-curve construction spending with compounding interest during construction.",
-        "fr": "Dépenses de construction en courbe en S avec intérêts intercalaires composés."
-      },
-      {
-        "en": "Sensitivity grids and three 20-year pathways: extend, new build, gas.",
-        "fr": "Grilles de sensibilité et trois trajectoires sur 20 ans : prolongation, neuf, gaz."
-      }
-    ],
-    "stack": ["Python", "pandas", "Streamlit", "pixi"],
-    "skills": ["Finance", "Time series & econometrics", "Data engineering"],
-    "category": "data",
-    "featured": true,
-    "order": 5,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "c9acda3ad6cee8372fa59620ada90fbd8e76ed44",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "A large share of the world’s reactors are passing their 40-year design life. Is it better, in cost and in CO₂, to extend them by 20 years or to replace them? Group project for the Climate Risks course with Eliott Beghin, Saty Viard Laroque and Neel Sabarwhal, in the role of sustainability consultants to a utility board.",
       "fr": "Une grande part des réacteurs du monde dépasse sa durée de conception de 40 ans. Vaut-il mieux, en coût et en CO₂, les prolonger de 20 ans ou les remplacer ? Projet du cours Climate Risks avec Eliott Beghin, Saty Viard Laroque et Neel Sabarwhal, dans le rôle de consultants en durabilité auprès du conseil d’une compagnie d’électricité."
@@ -463,7 +477,35 @@
           "fr": "Prolonger, construire du neuf ou remplacer par du gaz, sur 20 ans, avec cartes, pyramide des âges et heatmaps. Coûts AIE/AEN, taux d’actualisation de Damodaran, facteurs d’émission du GIEC AR6."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "S-curve construction spending with compounding interest during construction.",
+        "fr": "Dépenses de construction en courbe en S avec intérêts intercalaires composés."
+      },
+      {
+        "en": "Sensitivity grids and three 20-year pathways: extend, new build, gas.",
+        "fr": "Grilles de sensibilité et trois trajectoires sur 20 ans : prolongation, neuf, gaz."
+      }
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "Streamlit",
+      "pixi"
+    ],
+    "skills": [
+      "Finance",
+      "Time series & econometrics",
+      "Data engineering"
+    ],
+    "category": "data",
+    "featured": true,
+    "order": 5,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "c9acda3ad6cee8372fa59620ada90fbd8e76ed44",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Cdm-analysis",
@@ -476,30 +518,6 @@
       "en": "A Streamlit dashboard that stacks Elo ratings, a Poisson goals model and a gradient-boosted classifier, blends them with bookmaker odds, and simulates the whole tournament by Monte Carlo. Once matches are played it scores itself with accuracy, Brier score and log-loss.",
       "fr": "Un dashboard Streamlit qui empile classement Elo, modèle de Poisson sur les buts et classifieur à gradient boosting, les mélange avec les cotes des bookmakers et simule tout le tournoi par Monte-Carlo. Une fois les matchs joués, il s'évalue : précision, score de Brier et log-loss."
     },
-    "highlights": [
-      {
-        "en": "Group stage with the best-third-placed rule, then a round-of-32 bracket.",
-        "fr": "Phase de groupes avec la règle des meilleurs troisièmes, puis tableau des seizièmes."
-      },
-      {
-        "en": "67 pytest tests in GitHub Actions.",
-        "fr": "67 tests pytest dans GitHub Actions."
-      }
-    ],
-    "stack": ["Python", "DuckDB", "XGBoost", "SHAP", "Streamlit"],
-    "skills": [
-      "Machine learning",
-      "Time series & econometrics",
-      "Web & apps",
-      "Optimisation & simulation"
-    ],
-    "category": "data",
-    "featured": true,
-    "order": 6,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "621d3a45443a2ed9f208ec9da18a24eb8ee551b0",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "A question I could test: do my probabilities for the 2026 World Cup hold up against the bookmakers’? Once matches are played, the dashboard scores itself.",
       "fr": "Une question que je pouvais tester : mes probabilités pour la Coupe du monde 2026 tiennent-elles face à celles des bookmakers ? Une fois les matchs joués, le tableau de bord s’évalue lui-même."
@@ -555,37 +573,52 @@
           "fr": "Précision, score de Brier et log-loss face aux vrais résultats. 67 tests pytest tournent dans GitHub Actions."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Group stage with the best-third-placed rule, then a round-of-32 bracket.",
+        "fr": "Phase de groupes avec la règle des meilleurs troisièmes, puis tableau des seizièmes."
+      },
+      {
+        "en": "67 pytest tests in GitHub Actions.",
+        "fr": "67 tests pytest dans GitHub Actions."
+      }
+    ],
+    "stack": [
+      "Python",
+      "DuckDB",
+      "XGBoost",
+      "SHAP",
+      "Streamlit"
+    ],
+    "skills": [
+      "Machine learning",
+      "Time series & econometrics",
+      "Web & apps",
+      "Optimisation & simulation"
+    ],
+    "category": "data",
+    "featured": true,
+    "order": 6,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "621d3a45443a2ed9f208ec9da18a24eb8ee551b0",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "vintedbot",
     "title": "Vinted Hunter",
     "question": {
-      "en": "Can a bot spot the underpriced Vinted listings worth reselling before anyone else?",
+      "en": "Can a bot spot underpriced Vinted listings worth reselling before anyone else?",
       "fr": "Un bot peut-il repérer avant tout le monde les annonces Vinted sous-cotées qui valent la revente ?"
     },
     "summary": {
-      "en": "Scans about 5,000 listings an hour across 19 niches, sends each one down a cost cascade from cheap filters to AI checks on text and photos and a live market comparison, and pushes only the real finds to Telegram.",
-      "fr": "Analyse environ 5 000 annonces par heure sur 19 niches, fait passer chacune dans une cascade de coûts, des filtres simples jusqu'aux vérifications IA sur le texte et les photos et à une comparaison avec le marché, et n'envoie sur Telegram que les vraies pépites."
+      "en": "It scans about 5,000 Vinted listings an hour across 19 niches. It runs each one through a cost cascade of rules, AI text and photo checks and a live market comparison, and pushes only the real finds to Telegram.",
+      "fr": "Il analyse environ 5 000 annonces Vinted par heure sur 19 niches. Il fait passer chacune dans une cascade de coûts : règles, vérifications IA du texte et des photos, comparaison avec le marché en direct. Il n'envoie sur Telegram que les vraies pépites."
     },
-    "highlights": [
-      {
-        "en": "Every listing becomes a price observation in a growing sales database.",
-        "fr": "Chaque annonce devient une observation de prix dans une base de ventes qui grandit."
-      }
-    ],
-    "stack": ["Python", "Telegram Bot API"],
-    "skills": ["NLP & LLMs", "Data engineering"],
-    "category": "tools",
-    "featured": false,
-    "order": 10,
-    "pushedAt": "2026-11-02",
-    "readmeSha": "fccae8a16855051ebe546f265f3a4feb2e56d5ee",
-    "source": "manual",
-    "locked": false,
     "why": {
-      "en": "Most listings are noise, and checking them with AI is slow and costly. So every listing goes down a funnel where cheap steps see everything and expensive steps see almost nothing.",
-      "fr": "La plupart des annonces sont du bruit, et les vérifier avec une IA est lent et coûteux. Chaque annonce descend donc un entonnoir où les étapes bon marché voient tout et les étapes coûteuses presque rien."
+      "en": "Most listings are noise and AI checks are slow and costly, so every listing goes down a funnel where cheap steps see everything and expensive steps see almost nothing. The bot also builds a growing sales database from real observations.",
+      "fr": "La plupart des annonces sont du bruit et les vérifications IA sont lentes et coûteuses, donc chaque annonce descend un entonnoir où les étapes bon marché voient tout et les étapes coûteuses presque rien. Le bot constitue aussi une base de ventes qui grandit à partir d'observations réelles."
     },
     "architecture": [
       {
@@ -594,18 +627,8 @@
           "fr": "Balayage"
         },
         "detail": {
-          "en": "19 niches and about 290 reference models, 8 to 18 rotating queries each; around 5,000 listings an hour with 3 seconds between requests, and busy niches polled more often.",
-          "fr": "19 niches et environ 290 modèles de référence, 8 à 18 requêtes tournantes chacune ; environ 5 000 annonces par heure avec 3 secondes entre requêtes, et les niches actives interrogées plus souvent."
-        }
-      },
-      {
-        "title": {
-          "en": "Market memory",
-          "fr": "Mémoire du marché"
-        },
-        "detail": {
-          "en": "Every listing becomes a price observation, and matched models enter the sales database.",
-          "fr": "Chaque annonce devient une observation de prix, et les modèles reconnus alimentent la base de ventes."
+          "en": "19 niches with about 290 reference models and 8 to 18 rotating queries each; about 5,000 listings per hour with 3 seconds between requests, and productive niches polled more often.",
+          "fr": "19 niches avec environ 290 modèles de référence et 8 à 18 requêtes tournantes chacune ; environ 5 000 annonces par heure avec 3 secondes entre requêtes, et les niches actives interrogées plus souvent."
         }
       },
       {
@@ -614,21 +637,64 @@
           "fr": "Cascade de coûts"
         },
         "detail": {
-          "en": "Cheap filters first, then an AI check of text and photos, then a live comparison with the market.",
-          "fr": "D’abord des filtres simples, puis une vérification IA du texte et des photos, puis une comparaison avec le marché en direct."
+          "en": "Cheap rules first (budget, condition, fakes, seller trust), then description reading, valuation from reference prices and real sales, then Haiku triage, Haiku vision on photos and a Sonnet verdict; Opus is on demand.",
+          "fr": "D'abord des règles bon marché (budget, état, contrefaçons, fiabilité du vendeur), puis lecture de la description, estimation à partir des prix de référence et des ventes réelles, puis tri Haiku, vision Haiku sur les photos et verdict Sonnet ; Opus n'est utilisé que sur demande."
         }
       },
       {
         "title": {
-          "en": "Telegram",
-          "fr": "Telegram"
+          "en": "Market memory and sales database",
+          "fr": "Mémoire du marché et base de ventes"
         },
         "detail": {
-          "en": "Only the real finds are pushed, with buttons to analyse, negotiate and track profit.",
-          "fr": "Seules les vraies pépites sont envoyées, avec des boutons pour analyser, négocier et suivre le profit."
+          "en": "Every listing becomes a price observation, matched models enter the sales database, and prices are recalibrated every 6 hours from 30 days of observations.",
+          "fr": "Chaque annonce devient une observation de prix, les modèles reconnus entrent dans la base de ventes, et les prix sont réétalonnés toutes les 6 heures à partir de 30 jours d'observations."
+        }
+      },
+      {
+        "title": {
+          "en": "Telegram alerts",
+          "fr": "Alertes Telegram"
+        },
+        "detail": {
+          "en": "Only pépites pass every check — exact model, at least 35 % under estimate, profit and margin thresholds, live market check against at least 5 identical listings — and are pushed with buttons to analyse, negotiate and track profit.",
+          "fr": "Seules les pépites passent tous les contrôles — modèle exact, au moins 35 % sous l'estimation, seuils de profit et de marge, vérification du marché en direct contre au moins 5 annonces identiques — et sont envoyées avec des boutons pour analyser, négocier et suivre le profit."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Cost cascade where cheap rules see everything and expensive AI tiers see almost nothing.",
+        "fr": "Cascade de coûts où les règles bon marché voient tout et les niveaux IA coûteux presque rien."
+      },
+      {
+        "en": "Sales database built from real observations, with prices recalibrated every 6 hours and sell-through rates per model.",
+        "fr": "Base de ventes construite à partir d'observations réelles, avec prix réétalonnés toutes les 6 heures et taux de vente par modèle."
+      },
+      {
+        "en": "Live market check compares against at least 5 identical listings normalized to the same condition.",
+        "fr": "Vérification du marché en direct contre au moins 5 annonces identiques, normalisées au même état."
+      }
+    ],
+    "stack": [
+      "Python",
+      "Docker",
+      "OpenRouter",
+      "MyMemory API",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "skills": [
+      "NLP & LLMs",
+      "Data engineering"
+    ],
+    "category": "tools",
+    "featured": false,
+    "order": 10,
+    "pushedAt": "2026-11-11",
+    "readmeSha": "08780d941d8103f9f251087d102251d4299d85c4",
+    "source": "ai",
+    "locked": false
   },
   {
     "repo": "application-assistant",
@@ -641,16 +707,6 @@
       "en": "A Discord bot built with n8n. It reads my CV once, compares each job offer with it, asks one question about what's missing, then writes a tailored CV, a cover letter and an interview cheat sheet in Google Docs.",
       "fr": "Un bot Discord construit avec n8n. Il lit mon CV une fois, le compare à chaque offre, pose une seule question sur ce qui manque, puis rédige un CV adapté, une lettre de motivation et une fiche d'entretien dans Google Docs."
     },
-    "highlights": [],
-    "stack": ["n8n", "PostgreSQL", "Docker", "Discord API", "Google Docs API"],
-    "skills": ["NLP & LLMs", "Data engineering"],
-    "category": "ai",
-    "featured": false,
-    "order": 11,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "d650031e496a78059a0a0067dfff60ea0998b9ff",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "Students applying to many internships rewrite their CV and letter by hand for every offer, or paste the CV, the offer and a prompt into a chatbot each time, which also invents skills they don’t have. This bot only uses what I have confirmed.",
       "fr": "Les étudiants qui postulent à beaucoup de stages réécrivent leur CV et leur lettre à la main pour chaque offre, ou collent CV, offre et prompt dans un chatbot à chaque fois, qui invente en plus des compétences qu’ils n’ont pas. Ce bot n’utilise que ce que j’ai confirmé."
@@ -696,7 +752,26 @@
           "fr": "Requêtes Discord signées, un workflow d’erreur distinct qui indique le nœud en échec, et chaque workflow exporté dans le dépôt."
         }
       }
-    ]
+    ],
+    "highlights": [],
+    "stack": [
+      "n8n",
+      "PostgreSQL",
+      "Docker",
+      "Discord API",
+      "Google Docs API"
+    ],
+    "skills": [
+      "NLP & LLMs",
+      "Data engineering"
+    ],
+    "category": "ai",
+    "featured": false,
+    "order": 11,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "d650031e496a78059a0a0067dfff60ea0998b9ff",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Environemental-economics-",
@@ -709,25 +784,6 @@
       "en": "ERA5 temperature and rainfall for 12 countries from 1940 to 2025, separating warming from year-to-year noise and seasons, then testing whether shock years appear in World Bank GDP and crop data.",
       "fr": "Températures et précipitations ERA5 pour 12 pays de 1940 à 2025 : on sépare le réchauffement du bruit d'une année sur l'autre et des saisons, puis on teste si les années de choc apparaissent dans le PIB et les récoltes de la Banque mondiale."
     },
-    "highlights": [
-      {
-        "en": "11 of 12 countries have warmed by more than twice the normal year-to-year swing.",
-        "fr": "11 pays sur 12 se sont réchauffés de plus de deux fois la variation normale d’une année à l’autre."
-      },
-      {
-        "en": "Crop output rises about 2.2% in a year with 10% more rain. GDP growth shows no detectable effect of temperature.",
-        "fr": "La production agricole augmente d’environ 2,2 % lors d’une année avec 10 % de pluie en plus. La croissance du PIB ne montre aucun effet détectable de la température."
-      }
-    ],
-    "stack": ["Python", "pandas", "ERA5", "World Bank API"],
-    "skills": ["Time series & econometrics", "Data engineering"],
-    "category": "data",
-    "featured": false,
-    "order": 12,
-    "pushedAt": "2026-11-09",
-    "readmeSha": "e16ad47e9021da427e67bbdf73a21770f56d7fba",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "Track 1 of the Environmental Economics course: take 85 years of climate records for 12 countries, measure how far the climate has moved compared with ordinary year-to-year swings, and check whether the unusual years were also unusual for GDP and harvests. Group work with Eliott Beghin, Saty Viard Laroque and Augustin Vlandas.",
       "fr": "Track 1 du cours d’Économie de l’environnement : prendre 85 ans de relevés climatiques de 12 pays, mesurer de combien le climat s’est éloigné des variations ordinaires d’une année à l’autre, et vérifier si les années inhabituelles l’étaient aussi pour le PIB et les récoltes. Travail de groupe avec Eliott Beghin, Saty Viard Laroque et Augustin Vlandas."
@@ -783,7 +839,34 @@
           "fr": "Les scripts 00 à 08 régénèrent chaque chiffre du papier, remis le 2 novembre et présenté le 9 novembre."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "11 of 12 countries have warmed by more than twice the normal year-to-year swing.",
+        "fr": "11 pays sur 12 se sont réchauffés de plus de deux fois la variation normale d’une année à l’autre."
+      },
+      {
+        "en": "Crop output rises about 2.2% in a year with 10% more rain. GDP growth shows no detectable effect of temperature.",
+        "fr": "La production agricole augmente d’environ 2,2 % lors d’une année avec 10 % de pluie en plus. La croissance du PIB ne montre aucun effet détectable de la température."
+      }
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "ERA5",
+      "World Bank API"
+    ],
+    "skills": [
+      "Time series & econometrics",
+      "Data engineering"
+    ],
+    "category": "data",
+    "featured": false,
+    "order": 12,
+    "pushedAt": "2026-11-09",
+    "readmeSha": "e16ad47e9021da427e67bbdf73a21770f56d7fba",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "brawl-rewards-bot",
@@ -796,16 +879,6 @@
       "en": "A Telegram bot running on a free Cloudflare Worker that posts new free Brawl Stars rewards as soon as they are released.",
       "fr": "Un bot Telegram sur un Cloudflare Worker gratuit qui publie les nouvelles récompenses gratuites de Brawl Stars dès leur sortie."
     },
-    "highlights": [],
-    "stack": ["JavaScript", "Cloudflare Workers", "Telegram Bot API"],
-    "skills": ["Web & apps"],
-    "category": "tools",
-    "featured": false,
-    "order": 13,
-    "pushedAt": "2026-11-01",
-    "readmeSha": "f2bfdb65a79bd6440af64243d4287e128d3ce7fc",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "Free rewards expire fast, and I didn’t want a computer running all day just to catch them. A free Cloudflare Worker does the job.",
       "fr": "Les récompenses gratuites expirent vite, et je ne voulais pas d’un ordinateur allumé toute la journée pour les attraper. Un Cloudflare Worker gratuit s’en charge."
@@ -851,7 +924,23 @@
           "fr": "Boutons Claim et Claimed, les récompenses expirées disparaissent seules, et une alerte part si un site est illisible pendant 24 h."
         }
       }
-    ]
+    ],
+    "highlights": [],
+    "stack": [
+      "JavaScript",
+      "Cloudflare Workers",
+      "Telegram Bot API"
+    ],
+    "skills": [
+      "Web & apps"
+    ],
+    "category": "tools",
+    "featured": false,
+    "order": 13,
+    "pushedAt": "2026-11-01",
+    "readmeSha": "f2bfdb65a79bd6440af64243d4287e128d3ce7fc",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Trading_bot",
@@ -864,16 +953,6 @@
       "en": "A weekly rules-based ETF rotation on an Alpaca paper account, packaged with Docker and monitored from a Streamlit dashboard.",
       "fr": "Une rotation d'ETF hebdomadaire fondée sur des règles, sur un compte fictif Alpaca, packagée avec Docker et suivie depuis un dashboard Streamlit."
     },
-    "highlights": [],
-    "stack": ["Python", "Alpaca API", "Docker", "Streamlit"],
-    "skills": ["Finance", "Time series & econometrics"],
-    "category": "finance",
-    "featured": false,
-    "order": 14,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "9bcd7bae8599093e768295ef6d5f331fa2b6e8e7",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "No machine learning makes the decisions. The rules are simple on purpose so I can explain every trade; an LLM only writes a short summary after each rebalance.",
       "fr": "Aucun apprentissage automatique ne décide. Les règles sont simples exprès, pour pouvoir expliquer chaque transaction ; un LLM se contente de rédiger un court résumé après chaque rééquilibrage."
@@ -929,7 +1008,25 @@
           "fr": "Hebdomadaire depuis 2016 avec frais et un cas de stress, et le README en liste les défauts : biais d’anticipation dans la liste d’actifs, ETF Bitcoin approximés, copie simplifiée des règles réelles."
         }
       }
-    ]
+    ],
+    "highlights": [],
+    "stack": [
+      "Python",
+      "Alpaca API",
+      "Docker",
+      "Streamlit"
+    ],
+    "skills": [
+      "Finance",
+      "Time series & econometrics"
+    ],
+    "category": "finance",
+    "featured": false,
+    "order": 14,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "9bcd7bae8599093e768295ef6d5f331fa2b6e8e7",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Analysis_bot",
@@ -942,16 +1039,6 @@
       "en": "A Discord bot that returns a chart and key figures for any ticker, with a daily scanner that flags anomalies.",
       "fr": "Un bot Discord qui renvoie un graphique et les chiffres clés de n'importe quel titre, avec un scanner quotidien qui signale les anomalies."
     },
-    "highlights": [],
-    "stack": ["Python", "discord.py", "Docker"],
-    "skills": ["Finance", "Time series & econometrics"],
-    "category": "finance",
-    "featured": false,
-    "order": 15,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "30b9c1885252515c36888bfed94f51a82e9c58e7",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "A quick, data-first read on any stock, ETF or crypto without leaving Discord. And it must never make up numbers.",
       "fr": "Un avis rapide, fondé sur les données, sur n’importe quelle action, ETF ou crypto sans quitter Discord. Et il ne doit jamais inventer de chiffres."
@@ -987,7 +1074,24 @@
           "fr": "Gemini 2.5 Flash garde en mémoire les cinq derniers scans. Posez une question sur un titre non scanné et il demande un scan au lieu de deviner."
         }
       }
-    ]
+    ],
+    "highlights": [],
+    "stack": [
+      "Python",
+      "discord.py",
+      "Docker"
+    ],
+    "skills": [
+      "Finance",
+      "Time series & econometrics"
+    ],
+    "category": "finance",
+    "featured": false,
+    "order": 15,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "30b9c1885252515c36888bfed94f51a82e9c58e7",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "NYC-Real-estate",
@@ -1000,21 +1104,6 @@
       "en": "NYC property sales joined with NYPD complaint data to measure how much neighbourhood crime moves sale prices.",
       "fr": "Les ventes immobilières de New York croisées avec les plaintes du NYPD pour mesurer l'effet de la criminalité du quartier sur les prix."
     },
-    "highlights": [
-      {
-        "en": "Crime alone does not explain prices in this data. The best decision tree puts about 60% of test sales in the right price bracket, which is weak.",
-        "fr": "La criminalité seule n’explique pas les prix dans ces données. Le meilleur arbre de décision classe environ 60 % des ventes de test dans la bonne tranche de prix, ce qui est faible."
-      }
-    ],
-    "stack": ["Python", "pandas", "Jupyter"],
-    "skills": ["Time series & econometrics", "Data engineering"],
-    "category": "data",
-    "featured": false,
-    "order": 16,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "297e16ea411ca9ec773b69c9505411beec82e7d9",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "A student question: does local crime explain housing sale prices in New York? The honest answer turned out to be “not by itself”.",
       "fr": "Une question d’étudiants : la criminalité locale explique-t-elle les prix de vente des logements à New York ? La réponse honnête s’est révélée être « pas à elle seule »."
@@ -1060,7 +1149,29 @@
           "fr": "Plaintes clairsemées avant 2006, crise de 2008, fichier de ventes qui ne sépare pas maisons et appartements, et seulement environ 1 100 ventes après filtrage."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Crime alone does not explain prices in this data. The best decision tree puts about 60% of test sales in the right price bracket, which is weak.",
+        "fr": "La criminalité seule n’explique pas les prix dans ces données. Le meilleur arbre de décision classe environ 60 % des ventes de test dans la bonne tranche de prix, ce qui est faible."
+      }
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "Jupyter"
+    ],
+    "skills": [
+      "Time series & econometrics",
+      "Data engineering"
+    ],
+    "category": "data",
+    "featured": false,
+    "order": 16,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "297e16ea411ca9ec773b69c9505411beec82e7d9",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Windfarm_suitability_comparative_analysis",
@@ -1073,21 +1184,6 @@
       "en": "Compares wind resource and turbine output at four French sites using geospatial and weather data.",
       "fr": "Compare la ressource en vent et la production d'une éolienne sur quatre sites français à partir de données géographiques et météo."
     },
-    "highlights": [
-      {
-        "en": "Ouessant comes first by a wide margin (score 0.53, mean wind 9.1 m/s), then La Rochelle (0.26). Paris ranks last because of urban turbulence, space and grid constraints.",
-        "fr": "Ouessant arrive premier avec une large avance (score 0,53, vent moyen 9,1 m/s), puis La Rochelle (0,26). Paris finit dernière à cause de la turbulence urbaine, de l’espace et des contraintes de réseau."
-      }
-    ],
-    "stack": ["Python", "pandas", "Jupyter"],
-    "skills": ["Data engineering", "Time series & econometrics"],
-    "category": "data",
-    "featured": false,
-    "order": 17,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "2948a49025869ed3ca2b0c59cce67d588b6a7b03",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "First-year group project (May 2025): where in France would a wind turbine produce the most? We compared four sites with a year of half-hourly weather data.",
       "fr": "Projet de groupe de première année (mai 2025) : où en France une éolienne produirait-elle le plus ? Nous avons comparé quatre sites avec une année de données météo à la demi-heure."
@@ -1133,7 +1229,29 @@
           "fr": "Ressource, production et contraintes du site combinées dans un pipeline relançable pour n’importe quelle année."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Ouessant comes first by a wide margin (score 0.53, mean wind 9.1 m/s), then La Rochelle (0.26). Paris ranks last because of urban turbulence, space and grid constraints.",
+        "fr": "Ouessant arrive premier avec une large avance (score 0,53, vent moyen 9,1 m/s), puis La Rochelle (0,26). Paris finit dernière à cause de la turbulence urbaine, de l’espace et des contraintes de réseau."
+      }
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "Jupyter"
+    ],
+    "skills": [
+      "Data engineering",
+      "Time series & econometrics"
+    ],
+    "category": "data",
+    "featured": false,
+    "order": 17,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "2948a49025869ed3ca2b0c59cce67d588b6a7b03",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "Monopoly",
@@ -1146,25 +1264,6 @@
       "en": "Monte Carlo and Markov chain simulations of the board to find the most profitable properties.",
       "fr": "Simulations de Monte-Carlo et chaîne de Markov du plateau pour trouver les propriétés les plus rentables."
     },
-    "highlights": [
-      {
-        "en": "Jail is the most visited square: 6.3% of turns, 2.5 times an average square.",
-        "fr": "La prison est la case la plus visitée : 6,3 % des tours, 2,5 fois une case moyenne."
-      },
-      {
-        "en": "The orange group is the best investment, and the third house is where returns jump.",
-        "fr": "Le groupe orange est le meilleur investissement, et la troisième maison est celle où les rendements bondissent."
-      }
-    ],
-    "stack": ["Python", "NumPy"],
-    "skills": ["Optimisation & simulation"],
-    "category": "coursework",
-    "featured": false,
-    "order": 18,
-    "pushedAt": "2026-10-23",
-    "readmeSha": "a680bcb1e8f36f9cea40c08b3e2e08eadcff3b9e",
-    "source": "manual",
-    "locked": false,
     "why": {
       "en": "Rents and prices are fixed by the rules, but how often a player lands on each square is not. We generated that data by simulation and checked it against an exact Markov-chain solution. Group project for the Data Storage course at CentraleSupélec with Augustin Vlandas, Eliott Beghin and Saty Viard Laroque.",
       "fr": "Loyers et prix sont fixés par les règles, mais pas la fréquence à laquelle on tombe sur chaque case. Nous avons généré ces données par simulation et vérifié avec une solution exacte par chaîne de Markov. Projet du cours de stockage de données à CentraleSupélec avec Augustin Vlandas, Eliott Beghin et Saty Viard Laroque."
@@ -1220,7 +1319,31 @@
           "fr": "Loyer attendu, délai de retour et ROI par propriété et par groupe de couleur, puis les graphiques."
         }
       }
-    ]
+    ],
+    "highlights": [
+      {
+        "en": "Jail is the most visited square: 6.3% of turns, 2.5 times an average square.",
+        "fr": "La prison est la case la plus visitée : 6,3 % des tours, 2,5 fois une case moyenne."
+      },
+      {
+        "en": "The orange group is the best investment, and the third house is where returns jump.",
+        "fr": "Le groupe orange est le meilleur investissement, et la troisième maison est celle où les rendements bondissent."
+      }
+    ],
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "skills": [
+      "Optimisation & simulation"
+    ],
+    "category": "coursework",
+    "featured": false,
+    "order": 18,
+    "pushedAt": "2026-10-23",
+    "readmeSha": "a680bcb1e8f36f9cea40c08b3e2e08eadcff3b9e",
+    "source": "manual",
+    "locked": false
   },
   {
     "repo": "econometrics",
@@ -1233,18 +1356,229 @@
       "en": "Notebooks from the Introduction to Econometrics course: Vienna hotel prices, a test of online against offline prices, a Monte Carlo of the OLS estimator, and how much of the gender wage gap remains after controlling for education and age.",
       "fr": "Notebooks du cours d'introduction à l'économétrie : prix des hôtels à Vienne, test des prix en ligne contre hors ligne, Monte-Carlo de l'estimateur des MCO, et part de l'écart salarial hommes-femmes qui subsiste une fois l'éducation et l'âge contrôlés."
     },
+    "why": {
+      "en": "My notebooks for the Introduction to Econometrics course (Prof. Roberto Renò, 2026). They follow case studies from Békés and Kézdi’s Data Analysis for Business, Economics, and Policy, with my own extensions.",
+      "fr": "Mes notebooks du cours d’introduction à l’économétrie (Prof. Roberto Renò, 2026). Ils suivent des études de cas de Békés et Kézdi, Data Analysis for Business, Economics, and Policy, avec mes propres extensions."
+    },
     "highlights": [],
-    "stack": ["Python", "pandas", "statsmodels", "Jupyter"],
-    "skills": ["Time series & econometrics"],
+    "stack": [
+      "Python",
+      "pandas",
+      "statsmodels",
+      "Jupyter"
+    ],
+    "skills": [
+      "Time series & econometrics"
+    ],
     "category": "coursework",
     "featured": false,
     "order": 19,
     "pushedAt": "2026-10-23",
+    "readmeSha": "52b708b6456e886dd11f6bf64add86bfa9a63166",
     "source": "manual",
-    "locked": false,
+    "locked": false
+  },
+  {
+    "repo": "vigie",
+    "title": "Vigie",
+    "question": {
+      "en": "Can I detect shoplifting from skeletons only, without storing any pixels, and prove it with real numbers?",
+      "fr": "Puis-je détecter les vols en magasin à partir de squelettes seulement, sans stocker aucun pixel, et le prouver avec de vrais chiffres ?"
+    },
+    "summary": {
+      "en": "Vigie detects shoplifting from human pose only: video is converted to skeletons at the camera, no pixels or faces are stored, and every alert comes with a plain-language reason. It is benchmarked on 47 real CCTV clips with 43 theft events, reaching 71.8 to 74.4 AUC depending on the model, and runs at 7 to 8 fps on an Intel i5 laptop CPU.",
+      "fr": "Vigie détecte les vols en magasin à partir de la posture humaine uniquement : la vidéo devient des squelettes à la caméra, aucun pixel ni visage n'est stocké, et chaque alerte est accompagnée d'une raison en langage clair. Elle est benchmarkée sur 47 extraits de vidéosurveillance réels avec 43 événements de vol, atteignant 71,8 à 74,4 AUC selon le modèle, et tourne à 7 à 8 images par seconde sur un processeur Intel i5 de portable."
+    },
     "why": {
-      "en": "My notebooks for the Introduction to Econometrics course (Prof. Roberto Renò, 2026). They follow case studies from Békés and Kézdi’s Data Analysis for Business, Economics, and Policy, with my own extensions.",
-      "fr": "Mes notebooks du cours d’introduction à l’économétrie (Prof. Roberto Renò, 2026). Ils suivent des études de cas de Békés et Kézdi, Data Analysis for Business, Economics, and Policy, avec mes propres extensions."
-    }
+      "en": "Most shoplifting demos are a pretrained detector plus hand-written rules shown on one clip, with no numbers. In France the CNIL found the market leader's system non-compliant in 2024 because it continuously analyses customers' images. Vigie takes the opposite stance: skeletons only, no pixels, learned models benchmarked on real footage, and every alert explains why.",
+      "fr": "La plupart des démos de détection de vol sont un détecteur préentraîné plus quelques règles écrites à la main, montrées sur un seul extrait, sans aucun chiffre. En 2024, la CNIL a jugé le système du leader du marché non conforme, principalement parce qu'il analyse en continu les images des clients. Vigie adopte la position opposée : des squelettes seulement, aucun pixel, des modèles entraînés benchmarkés sur des images réelles, et chaque alerte explique pourquoi."
+    },
+    "architecture": [
+      {
+        "title": {
+          "en": "Pose and tracking",
+          "fr": "Pose et suivi"
+        },
+        "detail": {
+          "en": "Video becomes skeletons via YOLO11-pose, tracked with ByteTrack; pixels are dropped at the camera.",
+          "fr": "La vidéo devient des squelettes via YOLO11-pose, suivis par ByteTrack ; les pixels sont supprimés à la caméra."
+        }
+      },
+      {
+        "title": {
+          "en": "Body-centric normalisation",
+          "fr": "Normalisation centrée sur le corps"
+        },
+        "detail": {
+          "en": "Each skeleton is rotated, scaled and centred on its own torso so camera angle and distance cancel out.",
+          "fr": "Chaque squelette est tourné, mis à l'échelle et centré sur son propre torse pour annuler l'angle et la distance de la caméra."
+        }
+      },
+      {
+        "title": {
+          "en": "Three scorers",
+          "fr": "Trois scoreurs"
+        },
+        "detail": {
+          "en": "A self-supervised normality transformer, 14 interpretable concealment cues with boosted trees, and a fine-tuned transformer.",
+          "fr": "Un transformateur de normalité auto-supervisé, 14 indices de dissimulation interprétables avec des arbres boostés, et un transformateur affiné."
+        }
+      },
+      {
+        "title": {
+          "en": "Percentile calibration and fusion",
+          "fr": "Calibration par percentile et fusion"
+        },
+        "detail": {
+          "en": "Every score is mapped to its percentile among normal footage, then fused.",
+          "fr": "Chaque score est ramené à son percentile parmi les images normales, puis fusionné."
+        }
+      },
+      {
+        "title": {
+          "en": "Hysteresis and alert",
+          "fr": "Hysterèse et alerte"
+        },
+        "detail": {
+          "en": "About 0.5 s of sustained evidence triggers an alert with a plain-language reason.",
+          "fr": "Environ 0,5 s de preuve soutenue déclenche une alerte avec une raison en langage clair."
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "en": "71.8 to 74.4 AUC on 47 real CCTV clips with 43 theft events, with bootstrap confidence intervals.",
+        "fr": "71,8 à 74,4 AUC sur 47 extraits de vidéosurveillance réels avec 43 vols, intervalles de confiance par bootstrap."
+      },
+      {
+        "en": "Privacy by design: video becomes skeletons at the camera, no pixels or faces stored, YOLO runs offline on an Intel i5 CPU.",
+        "fr": "Confidentialité par conception : la vidéo devient des squelettes à la caméra, aucun pixel ni visage stocké, YOLO tourne hors ligne sur un processeur Intel i5."
+      },
+      {
+        "en": "Every alert gives a reason in plain language, and thresholds are set on normal footage only.",
+        "fr": "Chaque alerte donne une raison en langage clair, et les seuils sont fixés sur des images normales uniquement."
+      }
+    ],
+    "stack": [
+      "Python",
+      "YOLO11-pose",
+      "OpenVINO",
+      "ByteTrack",
+      "Ultralytics",
+      "pytest"
+    ],
+    "skills": [
+      "Machine learning",
+      "Data engineering"
+    ],
+    "category": "ai",
+    "featured": false,
+    "order": 20,
+    "pushedAt": "2026-11-26",
+    "readmeSha": "35de49e405433a7b4fd125d63b6114b859f16038",
+    "source": "ai",
+    "locked": false
+  },
+  {
+    "repo": "yidaoshi",
+    "title": "一到十 · yidaoshi",
+    "question": {
+      "en": "Can a webcam read Chinese one-hand numbers on my hand, and on anyone else's?",
+      "fr": "Une webcam peut-elle lire les chiffres chinois d’une seule main sur ma main, et sur celle de n’importe qui ?"
+    },
+    "summary": {
+      "en": "A browser page reads the Chinese one-hand numbers 1 to 10 from a webcam. MediaPipe extracts 21 landmarks, a canonical frame removes position and rotation, and a small MLP classifies the shape. Trained on 51,156 people and scored on 4,099 unseen people, it reaches 98.0% accuracy.",
+      "fr": "Une page web lit les chiffres chinois de 1 à 10 à la webcam. MediaPipe extrait 21 repères, un cadre canonique supprime la position et la rotation, et un petit MLP classe la forme. Entraîné sur 51 156 personnes et testé sur 4 099 personnes jamais vues, il atteint 98,0 % de précision."
+    },
+    "why": {
+      "en": "The existing open-source tool yishou was trained on one person's hand, so its score does not generalise to other hands. This project asks whether a webcam can read Chinese one-hand numbers on anyone's hand, using tens of thousands of people and testing only on people the model never saw. HaGRID has no 7 or 9, so those two shapes had to be synthesised from real hands.",
+      "fr": "L’outil open source yishou a été entraîné sur la main d’une seule personne, donc son score ne généralise pas aux autres mains. Ce projet demande si une webcam peut lire les chiffres chinois d’une seule main sur n’importe quelle main, en s’entraînant sur des dizaines de milliers de personnes et en ne testant que sur des personnes jamais vues. HaGRID ne contient ni 7 ni 9, ces deux formes ont donc été synthétisées à partir de mains réelles."
+    },
+    "architecture": [
+      {
+        "title": {
+          "en": "Hand landmarks in the browser",
+          "fr": "Des repères de main dans le navigateur"
+        },
+        "detail": {
+          "en": "A webcam feed goes through MediaPipe’s hand landmarker (WASM) to produce 21 points per hand.",
+          "fr": "Un flux webcam passe par le repèreur de main MediaPipe (WASM) pour produire 21 points par main."
+        }
+      },
+      {
+        "title": {
+          "en": "Canonical hand frame",
+          "fr": "Un cadre canonique pour la main"
+        },
+        "detail": {
+          "en": "Position, size, rotation and side are removed, and a mirror flip folds left and right hands plus palm and back views together.",
+          "fr": "La position, la taille, la rotation et le côté sont supprimés, et un retournement miroir plie les mains gauches et droites ainsi que les vues paume et dos ensemble."
+        }
+      },
+      {
+        "title": {
+          "en": "MLP classifier",
+          "fr": "Un classeur MLP"
+        },
+        "detail": {
+          "en": "A 9,323-weight MLP with two GELU layers classifies the 42 coordinates; it was chosen among five models on validation people.",
+          "fr": "Un MLP de 9 323 poids avec deux couches GELU classe les 42 coordonnées ; il a été choisi parmi cinq modèles sur les personnes de validation."
+        }
+      },
+      {
+        "title": {
+          "en": "Calibration and stabiliser",
+          "fr": "Calibrage et stabilisateur"
+        },
+        "detail": {
+          "en": "Temperature scaling (T = 0.65) brings expected calibration error from 0.060 to 0.003, then a 150 ms smoother and a 400 ms hold prevent in-between shapes from flashing.",
+          "fr": "Un calibrage par température (T = 0,65) ramène l’erreur d’étalonnage attendue de 0,060 à 0,003, puis un lissage de 150 ms et un maintien de 400 ms empêchent les formes intermédiaires de clignoter."
+        }
+      },
+      {
+        "title": {
+          "en": "Plain JavaScript in the browser",
+          "fr": "JavaScript pur dans le navigateur"
+        },
+        "detail": {
+          "en": "The full pipeline is reimplemented in plain JavaScript with no ML library, and Node tests check it matches the Python output to within 1e-4.",
+          "fr": "Le pipeline complet est réimplémenté en JavaScript pur sans bibliothèque de ML, et des tests Node vérifient qu’il correspond à la sortie Python à 1e-4 près."
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "en": "98.0% accuracy on 4,099 unseen people, trained on 51,156 people.",
+        "fr": "98,0 % de précision sur 4 099 personnes jamais vues, entraîné sur 51 156 personnes."
+      },
+      {
+        "en": "Synthetic 7 and 9 generated by editing real hands with 3D finger kinematics.",
+        "fr": "Les 7 et 9 synthétiques sont générés en modifiant des mains réelles avec une cinématique des doigts en 3D."
+      },
+      {
+        "en": "Entire pipeline runs in the browser as plain JavaScript, 0.07 ms per hand, no image leaves the device.",
+        "fr": "Le pipeline entier tourne dans le navigateur en JavaScript pur, 0,07 ms par main, aucune image ne quitte l’appareil."
+      }
+    ],
+    "stack": [
+      "MediaPipe",
+      "WASM",
+      "Python",
+      "JavaScript",
+      "Node",
+      "pytest"
+    ],
+    "skills": [
+      "Machine learning",
+      "Web & apps"
+    ],
+    "category": "ai",
+    "featured": false,
+    "order": 21,
+    "homepage": "https://polluxgnr.github.io/yidaoshi/",
+    "pushedAt": "2026-11-28",
+    "readmeSha": "6bc89e9dbbd262b54accc5cfbaf33bcb60902a2b",
+    "source": "ai",
+    "locked": false
   }
 ]

@@ -20,6 +20,7 @@ I'll reply within a few days. Thank you for looking.
 - **Supply chain:** every GitHub Action is pinned to a full commit SHA, workflows run with read-only permissions unless a job needs more, Dependabot proposes monthly updates, `npm audit` runs in CI, and a dependency review runs on pull requests.
 - **Code scanning:** CodeQL on every push, every pull request and weekly.
 - **Secrets:** none in the repository. The one key on the site, the Web3Forms access key, is public by design and only identifies an inbox.
+- **Private space:** its contents are published encrypted only (AES-256-GCM; key from PBKDF2-SHA-512, 600,000 rounds). Codes are at least 20 letters, random by default, checked in the browser and never sent. A code cannot be withdrawn from someone who already used it.
 - **Contact form:** a hidden honeypot field drops simple bots, and the page reports plainly when a message did not go out.
 
 ## What a static host cannot do

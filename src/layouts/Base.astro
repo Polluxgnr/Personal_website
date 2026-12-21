@@ -17,9 +17,11 @@ interface Props {
   path: string;
   title?: string;
   description?: string;
+  /** Keeps the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { lang, path, title, description } = Astro.props;
+const { lang, path, title, description, noindex = false } = Astro.props;
 const t = useTranslations(lang);
 const pageTitle = title ? `${title} | Pollux Gronier` : t('meta.title');
 const pageDescription = description ?? t('meta.description');
@@ -57,6 +59,7 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={otherLang(lang)} href={alternate} />

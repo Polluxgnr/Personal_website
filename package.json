@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sync:projects": "node scripts/sync-projects.ts"
+    "sync:projects": "node scripts/sync-projects.ts",
+    "space": "node --env-file-if-exists=.env scripts/build-space.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

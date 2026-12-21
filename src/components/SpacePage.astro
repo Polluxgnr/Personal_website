@@ -1,0 +1,370 @@
+---
+import Base from '../layouts/Base.astro';
+import space from '../data/space.json';
+import { type Lang } from '../i18n/ui.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+
+/** What the script says; {n} is a number of recipes. */
+const words = fr
+  ? {
+      opening: 'Ouverture…',
+      wrong: 'Ce code n’ouvre rien. Vérifiez chaque mot, puis réessayez.',
+      error: 'L’espace n’a pas pu s’ouvrir. Vérifiez votre connexion, puis réessayez.',
+      search: 'Chercher une recette ou un ingrédient',
+      example: 'aubergine, citron, dessert…',
+      count: '{n} recettes',
+      one: '1 recette',
+      none: 'Aucune recette avec ces mots.',
+      close: 'Refermer l’espace',
+      back: 'Toutes les recettes',
+      print: 'Imprimer',
+      unfinished: 'Recette incomplète : il manque des informations sur l’original.',
+      serves: 'Portions',
+      prep: 'Préparation',
+      rest: 'Repos',
+      cook: 'Cuisson',
+      by: 'De',
+      source: 'Source',
+    }
+  : {
+      opening: 'Opening…',
+      wrong: 'This code opens nothing. Check each word and try again.',
+      error: 'The space could not be opened. Check your connection and try again.',
+      search: 'Search a recipe or an ingredient',
+      example: 'aubergine, citron, dessert…',
+      count: '{n} recipes',
+      one: '1 recipe',
+      none: 'No recipe with these words.',
+      close: 'Close the space',
+      back: 'All recipes',
+      print: 'Print',
+      unfinished: 'Incomplete recipe: the original is missing some information.',
+      serves: 'Portions',
+      prep: 'Preparation',
+      rest: 'Rest',
+      cook: 'Cooking',
+      by: 'By',
+      source: 'Source',
+    };
+---
+
+<Base
+  lang={lang}
+  path="/space/"
+  title={fr ? 'Espace privé' : 'Private space'}
+  description={
+    fr
+      ? 'Un espace pour mes proches : le code que vous avez reçu ouvre la bonne porte.'
+      : 'A space for people I know: the code you were given opens the right door.'
+  }
+  noindex
+>
+  <div class="wrap page space" data-space data-salt={space.salt} data-words={JSON.stringify(words)}>
+    <section class="gate" data-gate aria-labelledby="space-title">
+      <h1 id="space-title">{fr ? 'Espace privé' : 'Private space'}</h1>
+      <p class="lede">
+        {fr
+          ? 'Tapez le code que je vous ai donné : il ouvre la bonne porte.'
+          : 'Type the code I gave you: it opens the right door.'}
+      </p>
+      <form>
+        <div class="field">
+          <label for="space-code">{fr ? 'Votre code' : 'Your code'}</label>
+          <input
+            id="space-code"
+            name="code"
+            required
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+        </div>
+        <label class="keep">
+          <input type="checkbox" name="keep" />
+          {fr ? 'Garder ouvert sur cet appareil' : 'Keep it open on this device'}
+        </label>
+        <div class="submit">
+          <button class="button" type="submit">
+            {fr ? 'Ouvrir' : 'Open'}
+          </button>
+          <p class="message" role="status" data-status></p>
+        </div>
+        <noscript>
+          <p>{fr ? 'Cette page a besoin de JavaScript.' : 'This page needs JavaScript.'}</p>
+        </noscript>
+      </form>
+    </section>
+    <div class="book" data-book hidden></div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/space.ts';
+</script>
+
+{/* Global, because the script creates what these rules style; everything stays under .space. */}
+<style is:global>
+  .space [hidden] {
+    display: none;
+  }
+  .space .gate h1 {
+    font-size: var(--step-display);
+  }
+  .space .lede {
+    margin-top: 1.5rem;
+    font-size: var(--step-lead);
+    line-height: 1.4;
+  }
+  .space form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin-top: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 1.5rem;
+    background: var(--surface);
+  }
+  .space .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .space label {
+    font-weight: 600;
+  }
+  .space .field input {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .space .tools .field input {
+    background: var(--surface);
+  }
+  .space ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .space .keep {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 1.75rem;
+    cursor: pointer;
+  }
+  .space .keep input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--accent);
+  }
+  .space .submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem 1.5rem;
+  }
+  .space .message[data-state='error'] {
+    color: var(--danger);
+  }
+
+  .space .book h1 {
+    font-size: var(--step-head);
+  }
+  .space h1:focus {
+    outline: none;
+  }
+  .space .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .space .tools:first-child {
+    align-items: center;
+  }
+  .space .book > h1 + .tools {
+    margin-top: 2rem;
+  }
+  .space .tools .field {
+    flex: 1 1 18rem;
+    max-width: 34rem;
+  }
+  .space .quiet {
+    min-height: 3rem;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .space .quiet:hover {
+    background: var(--surface-2);
+  }
+  .space .count {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+  .space .groups {
+    margin-top: 2rem;
+    columns: 20rem;
+    column-gap: 3rem;
+  }
+  .space .group {
+    break-inside: avoid-column;
+    padding-bottom: 2.25rem;
+  }
+  .space .group h2 {
+    margin-bottom: 0.6rem;
+    color: var(--accent);
+    font-size: var(--step-body);
+    line-height: 1.3;
+    text-transform: none;
+  }
+  .space .group ul {
+    padding: 0;
+    list-style: none;
+  }
+  .space .group a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .space .group a:hover {
+    text-decoration: underline;
+  }
+  .space .by {
+    margin-left: 0.6rem;
+    color: var(--muted);
+    font-size: var(--step-small);
+  }
+
+  .space .recipe {
+    margin-top: 2rem;
+  }
+  .space .recipe h1 {
+    max-width: 20ch;
+  }
+  .space .unfinished {
+    margin-top: 1.25rem;
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .space dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .space dt {
+    color: var(--muted);
+  }
+  .space .body {
+    display: grid;
+    gap: 2.25rem clamp(2rem, 5vw, 5rem);
+    margin-top: 2.25rem;
+  }
+  .space .body > * > * + * {
+    margin-top: 0.9rem;
+  }
+  .space .body h2 {
+    font-size: var(--step-lead);
+    line-height: 1.2;
+    text-transform: none;
+  }
+  .space .body h3 {
+    margin-top: 1.5rem;
+    font-size: var(--step-body);
+  }
+  .space .body p,
+  .space .body li {
+    max-width: var(--measure);
+  }
+  .space .body ul,
+  .space .body ol {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.4rem;
+  }
+  .space .body li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .space blockquote {
+    margin: 0;
+    max-width: 48ch;
+    font-size: var(--step-lead);
+    line-height: 1.4;
+  }
+  .space table {
+    border-collapse: collapse;
+  }
+  .space th,
+  .space td {
+    padding: 0.5rem 1.25rem 0.5rem 0;
+    border-bottom: 1px solid var(--surface-2);
+    text-align: left;
+  }
+  @media (min-width: 60rem) {
+    .space .split {
+      grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+    .space .split > * {
+      grid-column: 2;
+    }
+    .space .split > .intro {
+      grid-column: 1 / -1;
+    }
+    .space .split > .ingredients {
+      grid-column: 1;
+      grid-row: 2 / span 12;
+      position: sticky;
+      top: 6.5rem;
+    }
+    .space .split > .ingredients:first-child {
+      grid-row: 1 / span 12;
+    }
+  }
+
+  @media print {
+    body:has(.space) .site-header,
+    body:has(.space) .site-footer,
+    body:has(.space) .bg,
+    body:has(.space) .progress,
+    .space .tools {
+      display: none;
+    }
+    :root:has(.space) {
+      --bg: #fff;
+      --surface: #fff;
+      --surface-2: #bbb;
+      --ink: #000;
+      --muted: #444;
+      --accent: #000;
+      --danger: #000;
+    }
+    .space .page,
+    .space.page {
+      padding-block: 0;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+    .space .recipe h1 {
+      font-size: 24pt;
+    }
+    .space .body li,
+    .space h2 {
+      break-inside: avoid;
+    }
+  }
+</style>

@@ -33,6 +33,8 @@ const CODE_WORDS = 6;
 const MIN_CODE = 20;
 
 const code = z.string().optional();
+/** Accepts a short, easy code. Anyone who guesses it gets in: for things that could be public anyway. */
+const simple = z.boolean().default(false);
 const Codes = z.object({
   places: z
     .array(
@@ -41,12 +43,16 @@ const Codes = z.object({
           kind: z.literal('link'),
           name: z.string(),
           code,
+          simple,
           url: z.url({ protocol: /^https$/ }),
         }),
         z.object({
           kind: z.literal('recipes'),
           name: z.string(),
           code,
+          simple,
+          /** "shared" keeps cards marked private out; "all" takes every card. */
+          cards: z.enum(['shared', 'all']).default('shared'),
           title: z.string(),
           from: z.string(),
         }),
@@ -61,7 +67,7 @@ function destination(place: Place): Destination {
   const cards = readdirSync(place.from)
     .filter((file) => file.endsWith('.md'))
     .map((file) => readCard(basename(file, '.md'), readFileSync(join(place.from, file), 'utf8')));
-  const recipes = toRecipes(cards);
+  const recipes = toRecipes(cards, place.cards === 'all');
   if (!recipes.length) throw new Error(`${place.name}: no shared recipe in ${place.from}`);
   console.log(
     `${place.name}: ${recipes.length} recipes, ${cards.length - recipes.length} kept out`,
@@ -82,9 +88,9 @@ for (const place of codes.places) {
     place.code = Array.from({ length: CODE_WORDS }, () => words[randomInt(words.length)]).join('-');
     console.log(`${place.name}: new code written to the codes file`);
   }
-  if (normalizeCode(place.code).length < MIN_CODE) {
+  if (!place.simple && normalizeCode(place.code).length < MIN_CODE) {
     throw new Error(
-      `${place.name}: a code needs at least ${MIN_CODE} letters. Anyone can download the encrypted file and try codes, so a short one would be found.`,
+      `${place.name}: a code needs at least ${MIN_CODE} letters, or "simple": true. Anyone can download the encrypted file and try codes, so a short one would be found.`,
     );
   }
 }

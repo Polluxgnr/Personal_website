@@ -13,6 +13,7 @@ Source of my personal site, in English and French: a home page, every project wi
 - **Security.** See [`SECURITY.md`](SECURITY.md): strict CSP with hashes, no third-party code at runtime (a test fails if the page calls another origin), Actions pinned to commit SHAs, CodeQL, dependency review, `npm audit` in CI, `security.txt`.
 - **One data source for the site and the CV.** [`src/data/profile.json`](src/data/profile.json) and [`src/data/projects.json`](src/data/projects.json) are validated with Zod at build time. The French CV page is printed to an A4 PDF by headless Chromium after every build (the English download is my own hand-made PDF, [`assets-src/`](assets-src), with my contact details removed), and the build fails if it spills onto a second page.
 - **Project cards that keep themselves up to date.** Every Monday a GitHub Action lists my public repositories. For a new repository, or one whose README changed, it asks an LLM (Anthropic API, structured output validated against the same schema) to write the card in both languages from the README alone, then opens a pull request. Nothing goes live until I merge it. The selection rules are pure functions with unit tests ([`src/lib/sync.ts`](src/lib/sync.ts)).
+- **A private space where the code decides the destination.** One page, one field: each code opens its own place, a recipe book or another address. The site is static and this repository is public, so nothing is "hidden": every destination is encrypted (AES-GCM, key derived from the code with PBKDF2) and only the encrypted files are published. The codes are random words, stay on my computer, and are never sent anywhere ([`src/lib/space.ts`](src/lib/space.ts)).
 - **A contact form instead of a public email or phone number.** The site stays fully static on GitHub Pages: the form posts to [Web3Forms](https://web3forms.com), which emails me the message. Its access key only identifies my inbox and is public by design. A hidden honeypot field drops naive bots, and the page reports plainly when a message did not go out.
 
 ## Engineering choices
@@ -47,6 +48,7 @@ npm run dev                        # http://localhost:4321
 | `npm run check` / `npm run lint` / `npm run format:check` | Types, lint, formatting                                                                    |
 | `npm test`                                                | Unit tests                                                                                 |
 | `npm run test:e2e`                                        | Browser and accessibility tests against the build                                          |
+| `npm run space`                                           | Encrypts the private space (see below)                                                     |
 | `npm run sync:projects`                                   | Runs the project sync locally (needs `ANTHROPIC_API_KEY` only when there is text to write) |
 
 ### Lighthouse runs in CI only
@@ -67,6 +69,24 @@ Nothing is counted from localhost, from browsers sending "Do Not Track", or from
 - Experience, education, skills and the intro: [`src/data/profile.json`](src/data/profile.json). Every text has an `en` and a `fr` version.
 - Projects: [`src/data/projects.json`](src/data/projects.json). Set `featured` and `order` to choose what shows first, and `"locked": true` to stop the sync from rewriting a card.
 - Interface wording: [`src/i18n/ui.ts`](src/i18n/ui.ts).
+
+## The private space
+
+`npm run space` encrypts what each code opens into `public/space/`. It reads a codes file kept outside this repository, named by `SPACE_CODES` in `.env`:
+
+```json
+{
+  "places": [
+    { "name": "recipes", "kind": "recipes", "title": "Family recipes", "from": "C:/path/to/cards" },
+    { "name": "album", "kind": "link", "url": "https://example.com/album" }
+  ]
+}
+```
+
+- A place without a `code` gets a random one, written back to that file. Codes shorter than 20 letters are refused, because anyone can download an encrypted file and try codes on it.
+- Recipe cards are Markdown files; only those marked `partage: famille` or `partage: public` are included.
+- `https://polluxgronier.me/fr/space/#code=the-code` opens the space directly. The part after `#` is never sent to a server.
+- To change a code, delete it from the file and run the command again. The old encrypted file stays in the Git history, so someone who has the old code could still open that old version.
 
 ## Setup on GitHub
 

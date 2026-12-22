@@ -22,7 +22,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
-      filter: (page) => !page.includes('/cv-print/'),
+      filter: (page) => !page.includes('/cv-print/') && !page.includes('/space/'),
     }),
   ],
   // Links are fetched in the background as they scroll into view, so a click feels instant.

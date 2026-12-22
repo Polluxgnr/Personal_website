@@ -16,12 +16,16 @@ export type Block =
   | { t: 'h2' | 'h3'; text: string }
   | { t: 'p' | 'quote'; text: Inline[] }
   | { t: 'ul' | 'ol'; items: Inline[][] }
+  /** Ingredients of one part of the dish: "Caramel", "Pâte"... */
+  | { t: 'group'; label: string; items: Inline[][] }
   | { t: 'table'; rows: string[][] };
 
 export interface Recipe {
   slug: string;
   title: string;
   category: string;
+  /** From a published book, retold in short, rather than from the family. */
+  book?: boolean;
   status: string;
   tags: string[];
   author?: string;
@@ -30,6 +34,7 @@ export interface Recipe {
   prep?: string;
   rest?: string;
   cook?: string;
+  time?: string;
   blocks: Block[];
 }
 
@@ -120,7 +125,9 @@ const inlineText = (parts: Inline[]) =>
 
 /** Everything a search looks at, without accents: title, category, tags, author and list items. */
 export function searchText(recipe: Recipe): string {
-  const items = recipe.blocks.flatMap((b) => (b.t === 'ul' ? b.items.map(inlineText) : []));
+  const items = recipe.blocks.flatMap((b) =>
+    b.t === 'ul' || b.t === 'group' ? b.items.map(inlineText) : [],
+  );
   return plain(
     [recipe.title, recipe.category, recipe.author ?? '', ...recipe.tags, ...items].join(' '),
   );

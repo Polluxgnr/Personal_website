@@ -88,6 +88,32 @@ describe('recipe cards', () => {
     ]);
   });
 
+  it('takes every card only when told to, and says which come from a book', () => {
+    const cards = [
+      card('a', 'partage: famille'),
+      card('b', 'partage: privé', '', '\norigine: livre'),
+    ];
+    expect(toRecipes(cards)).toHaveLength(1);
+    expect(toRecipes(cards, true).map((r) => r.book)).toEqual([undefined, true]);
+  });
+
+  it('puts one ingredient per line and keeps the parts of a dish together', () => {
+    const body = [
+      '## Ingrédients',
+      '- 2 œufs, 1 citron (bio, non traité), sel, poivre',
+      '- pâte : 200 g de farine, 1 œuf, eau',
+      '## Étapes',
+      '- Mélanger : 2 œufs, 1 citron',
+    ].join('\n');
+    expect(toBlocks(body, new Map())).toEqual([
+      { t: 'h2', text: 'Ingrédients' },
+      { t: 'ul', items: [['2 œufs'], ['1 citron (bio, non traité), sel, poivre']] },
+      { t: 'group', label: 'Pâte', items: [['200 g de farine'], ['1 œuf'], ['eau']] },
+      { t: 'h2', text: 'Étapes' },
+      { t: 'ul', items: [['Mélanger : 2 œufs, 1 citron']] },
+    ]);
+  });
+
   it('sorts recipes in the order of a meal', () => {
     const of = (slug: string, category: string) =>
       readCard(slug, `---\ntitre: ${slug}\ncategorie: ${category}\npartage: famille\n---\n`);

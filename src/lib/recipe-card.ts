@@ -121,6 +121,8 @@ export function toRecipe(card: Card, titles: Map<string, string>): Recipe {
   const category = meta.categorie;
   if (!title || !category) throw new Error(`${card.slug}: titre and categorie are required`);
   const optional = {
+    group: meta.groupe,
+    variant: meta.groupe && (meta.variante || title),
     author: meta.auteur,
     // Photo names mean nothing to a reader.
     source: meta.source
@@ -167,6 +169,15 @@ const place = (category: string) => {
 
 export function toRecipes(cards: Card[], all = false): Recipe[] {
   const shared = all ? cards : cards.filter(isShared);
+  const categories = new Map<string, string>();
+  for (const { slug, meta } of shared) {
+    if (!meta.groupe) continue;
+    const category = categories.get(meta.groupe) ?? meta.categorie ?? '';
+    categories.set(meta.groupe, category);
+    if (category !== meta.categorie) {
+      throw new Error(`${slug}: the group "${meta.groupe}" is in "${category}", not here`);
+    }
+  }
   const titles = new Map(shared.map((card) => [card.slug, card.meta.titre ?? card.slug]));
   return shared
     .map((card) => toRecipe(card, titles))
@@ -174,6 +185,7 @@ export function toRecipes(cards: Card[], all = false): Recipe[] {
       (a, b) =>
         place(a.category) - place(b.category) ||
         a.category.localeCompare(b.category, 'fr') ||
+        (a.group ?? a.title).localeCompare(b.group ?? b.title, 'fr') ||
         a.title.localeCompare(b.title, 'fr'),
     );
 }

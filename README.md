@@ -92,6 +92,7 @@ Nothing is counted from localhost, from browsers sending "Do Not Track", or from
 
 - A place without a `code` gets a random one, written back to that file. Codes shorter than 20 letters are refused, because anyone can download an encrypted file and try codes on it. `"simple": true` accepts an easy one anyway: treat what it opens as public.
 - Recipe cards are Markdown files; only those marked `partage: famille` or `partage: public` are included, unless the place says `"cards": "all"`.
+- Cards with the same `groupe` ("Cheesecakes") share one line in the contents and a switch between versions; `variante` is the short name of each one.
 - `https://polluxgronier.me/fr/space/#code=the-code` opens the space directly. The part after `#` is never sent to a server.
 - To change a code, delete it from the file and run the command again. The old encrypted file stays in the Git history, so someone who has the old code could still open that old version.
 

@@ -159,6 +159,49 @@ test('a recipe can be read, scaled, ticked and left', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('versions of a dish share one line and one switch', async ({ page }) => {
+  const version = (slug: string, variant: string, item: string): Recipe => ({
+    ...recipe(slug, `Gratin ${slug}`, 'Plats', item),
+    group: 'Gratins test',
+    variant,
+  });
+  const book: Destination = {
+    kind: 'recipes',
+    title: 'Livre de test',
+    recipes: [
+      version('un', 'Au chou', '1 chou'),
+      version('deux', 'Au navet', '2 navets'),
+      recipe('tarte-test', 'Tarte test', 'Desserts', '2 œufs'),
+    ],
+  };
+  await serve(page, [[code, book]]);
+  await page.goto('/fr/space/');
+  await enter(page, code);
+  await expect(page.locator('.count')).toHaveText('3 recettes');
+  await expect(page.getByRole('link', { name: 'Gratins test 2 versions' })).toBeVisible();
+  await scan(page);
+
+  // A search keeps the versions that match, and the shared line opens one of them.
+  await page.getByRole('searchbox').fill('navet');
+  await expect(page.getByRole('link', { name: 'Au chou' })).toBeHidden();
+  await page.getByRole('link', { name: 'Gratins test 1 version' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gratin deux');
+
+  const versions = page.getByRole('navigation', { name: 'Versions : Gratins test' });
+  await expect(versions.getByRole('link', { name: 'Au navet' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await versions.getByRole('link', { name: 'Au chou' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gratin un');
+  await expect(versions.getByRole('link', { name: 'Au chou' })).toBeFocused();
+  await scan(page);
+  await page.getByRole('link', { name: 'Suivante' }).click();
+  await page.getByRole('link', { name: 'Suivante' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tarte test');
+  await expect(versions).toHaveCount(0);
+});
+
 test('a time in a step starts a timer that rings', async ({ page }) => {
   // With a fake clock, the animated background would be redrawn for 20 simulated minutes.
   await page.emulateMedia({ reducedMotion: 'reduce' });

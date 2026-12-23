@@ -20,10 +20,10 @@
     "space": "node --env-file-if-exists=.env scripts/build-space.ts"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "astro": "^7.4.8",
+    "astro": "^7.4.13",
     "motion": "^14.12.0",
     "simple-icons": "^16.38.0",
     "zod": "^4.6.7"

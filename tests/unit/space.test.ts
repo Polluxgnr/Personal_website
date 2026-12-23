@@ -114,6 +114,30 @@ describe('recipe cards', () => {
     ]);
   });
 
+  it('keeps the versions of a dish together, under the name they share', () => {
+    const cards = [
+      card('b', 'partage: famille'),
+      card('z', 'partage: famille', '', '\ngroupe: Abricots\nvariante: Rôtis'),
+      card('c', 'partage: famille', '', '\ngroupe: Abricots'),
+    ];
+    const recipes = toRecipes(cards);
+    expect(recipes.map((r) => [r.slug, r.group, r.variant])).toEqual([
+      ['c', 'Abricots', 'Plat c'],
+      ['z', 'Abricots', 'Rôtis'],
+      ['b', undefined, undefined],
+    ]);
+    expect(matches(searchText(recipes[1]!), 'abricots rotis')).toBe(true);
+  });
+
+  it('refuses a group spread over two categories', () => {
+    const of = (slug: string, category: string) =>
+      readCard(
+        slug,
+        `---\ntitre: ${slug}\ncategorie: ${category}\ngroupe: Tartes\npartage: famille\n---\n`,
+      );
+    expect(() => toRecipes([of('a', 'Plats'), of('b', 'Desserts')])).toThrow('Tartes');
+  });
+
   it('sorts recipes in the order of a meal', () => {
     const of = (slug: string, category: string) =>
       readCard(slug, `---\ntitre: ${slug}\ncategorie: ${category}\npartage: famille\n---\n`);

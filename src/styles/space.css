@@ -232,11 +232,55 @@
   color: var(--muted);
   font-size: var(--step-small);
 }
+.space .versions {
+  padding-bottom: 0.4rem;
+}
+.space .part .versions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+.space .part .versions ul a {
+  margin: 0;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+.space .part .versions ul a:hover {
+  background: none;
+  color: var(--accent);
+}
 .space .leave {
   margin-top: 3rem;
 }
 
 /* A recipe */
+.space .variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.space .variants p {
+  margin-right: 0.6rem;
+  font-weight: 700;
+}
+.space .variants a {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--step-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+.space .variants a:hover {
+  background: var(--surface-2);
+}
+.space .variants a[aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
 .space .tools {
   display: flex;
   align-items: center;
@@ -537,7 +581,7 @@
 
 @media print {
   body:has(.space) :is(.site-header, .site-footer, .bg, .progress),
-  .space :is(.tools, .scale, .near, .timers, input) {
+  .space :is(.tools, .variants, .scale, .near, .timers, input) {
     display: none;
   }
   :root:has(.space) {

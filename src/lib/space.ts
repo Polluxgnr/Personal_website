@@ -24,6 +24,9 @@ export interface Recipe {
   slug: string;
   title: string;
   category: string;
+  /** Similar recipes share a group ("Cheesecakes"); the variant is this one's short name in it. */
+  group?: string;
+  variant?: string;
   /** From a published book, retold in short, rather than from the family. */
   book?: boolean;
   status: string;
@@ -129,7 +132,15 @@ export function searchText(recipe: Recipe): string {
     b.t === 'ul' || b.t === 'group' ? b.items.map(inlineText) : [],
   );
   return plain(
-    [recipe.title, recipe.category, recipe.author ?? '', ...recipe.tags, ...items].join(' '),
+    [
+      recipe.title,
+      recipe.group ?? '',
+      recipe.variant ?? '',
+      recipe.category,
+      recipe.author ?? '',
+      ...recipe.tags,
+      ...items,
+    ].join(' '),
   );
 }
 

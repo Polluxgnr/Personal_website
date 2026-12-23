@@ -163,19 +163,39 @@ export function openBook(
       const name = el('h2', '', course);
       name.tabIndex = -1;
       const rows: { item: HTMLElement; recipe: Recipe; text: string }[] = [];
+      /** Run after a search, to follow what is left of each group of versions. */
+      const settle: (() => void)[] = [];
       const lists = [...parts].map(([part, those]) => {
-        const items = those.map((recipe) => {
-          const by = recipe.book
-            ? say('fromBook')
-            : recipe.author && !recipe.title.includes(recipe.author)
-              ? recipe.author
-              : '';
-          const row = link('', `#/${recipe.slug}`, el('span', 'name', recipe.title));
+        const items: HTMLElement[] = [];
+        const add = (recipe: Recipe, name: string, by = '') => {
+          const row = link('', `#/${recipe.slug}`, el('span', 'name', name));
           if (by) row.append(el('span', 'by', by));
           const item = el('li', '', row);
           rows.push({ item, recipe, text: searchText(recipe) });
           return item;
-        });
+        };
+        for (const recipe of those) {
+          const versions = those.filter((r) => r.group && r.group === recipe.group);
+          if (versions.length < 2) {
+            const by = recipe.author && !recipe.title.includes(recipe.author) ? recipe.author : '';
+            items.push(add(recipe, recipe.title, recipe.book ? say('fromBook') : by));
+          } else if (versions[0] === recipe) {
+            // Similar recipes take one line: the name they share, then each version.
+            const number = el('span', 'by');
+            const head = link('', '', el('span', 'name', recipe.group ?? ''), number);
+            const each = versions.map((r) => ({ r, item: add(r, r.variant ?? r.title) }));
+            const item = el('li', 'versions', head, el('ul', '', ...each.map((v) => v.item)));
+            settle.push(() => {
+              const shown = each.filter((v) => !v.item.hidden);
+              item.hidden = !shown[0];
+              head.href = `#/${shown[0]?.r.slug}`;
+              number.textContent = say(shown.length === 1 ? 'version' : 'versions', {
+                n: shown.length,
+              });
+            });
+            items.push(item);
+          }
+        }
         const block = el('div', 'part', el('ul', '', ...items));
         if (part) block.prepend(el('h3', '', part.charAt(0).toUpperCase() + part.slice(1)));
         return { block, items };
@@ -189,17 +209,18 @@ export function openBook(
         name.focus({ preventScroll: true });
       });
       jump.append(el('span', '', course), number);
-      return { node, rows, lists, jump, number };
+      return { node, rows, settle, lists, jump, number };
     });
 
     const visible = () => groups.flatMap((g) => g.rows).filter((r) => !r.item.hidden);
     const filter = () => {
       query = search.value;
-      for (const { node, rows, lists, jump, number } of groups) {
+      for (const { node, rows, settle, lists, jump, number } of groups) {
         for (const { item, recipe, text } of rows) {
           const wanted = kept === 'all' || (kept === 'book') === Boolean(recipe.book);
           item.hidden = !wanted || !matches(text, query);
         }
+        for (const update of settle) update();
         for (const { block, items } of lists) block.hidden = items.every((i) => i.hidden);
         const here = rows.filter((r) => !r.item.hidden).length;
         node.hidden = here === 0;
@@ -456,6 +477,21 @@ export function openBook(
       );
     }
 
+    const versions = recipes.filter((r) => r.group && r.group === recipe.group);
+    const variants = el('nav', 'variants');
+    if (versions.length > 1) {
+      variants.lang = 'fr';
+      variants.setAttribute('aria-label', say('variants', { name: recipe.group ?? '' }));
+      variants.append(
+        el('p', '', recipe.group ?? ''),
+        ...versions.map((r) => {
+          const tab = link('', `#/${r.slug}`, r.variant ?? r.title);
+          if (r === recipe) tab.setAttribute('aria-current', 'page');
+          return tab;
+        }),
+      );
+    } else variants.hidden = true;
+
     view.replaceChildren(
       el(
         'div',
@@ -463,6 +499,7 @@ export function openBook(
         link('text-link', '#/', say('back')),
         action('quiet', say('print'), () => print()),
       ),
+      variants,
       article,
       near,
     );
@@ -476,23 +513,30 @@ export function openBook(
     if (!current && !first) listScroll = scrollY;
     const row = view.querySelector<HTMLElement>(`.library a[href="#/${CSS.escape(slug)}"] .name`);
     const from = current;
+    const place = scrollY;
     const change = () => {
       if (row) row.style.viewTransitionName = '';
       const heading = recipe ? page(recipe) : contents();
       heading.tabIndex = -1;
       if (recipe) heading.style.viewTransitionName = 'recipe';
       const back = !recipe && from;
+      const before = index.get(from)?.group;
+      const sibling = Boolean(recipe?.group && recipe.group === before);
       const last = back && view.querySelector<HTMLElement>(`.library a[href="#/${from}"]`);
       document.title = recipe ? `${recipe.title} | ${title}` : pageTitle;
-      scrollTo({ top: back ? listScroll : 0, behavior: 'instant' });
-      (last || heading).focus({ preventScroll: true });
+      // Going from one version to another, the page stays where it was.
+      const top = sibling ? place : back ? listScroll : 0;
+      const tab = sibling && view.querySelector<HTMLElement>('.variants [aria-current]');
+      scrollTo({ top, behavior: 'instant' });
+      (tab || last || heading).focus({ preventScroll: true });
       current = recipe ? slug : '';
     };
     // The title travels from the list to its page, like the projects of this site.
     if (first || !document.startViewTransition) change();
     else {
       if (row) row.style.viewTransitionName = 'recipe';
-      document.startViewTransition(change);
+      // A quick second click, or a turned phone, cuts the animation short: nothing to report.
+      document.startViewTransition(change).ready.catch(() => undefined);
     }
   };
   addEventListener('hashchange', () => show());
